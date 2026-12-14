@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-Hant"><head><script src="./auth-gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房貸組合試算｜新投資型壽險版</title><link rel="stylesheet" href="new-products.css"></head><body>
+<h1>房貸組合試算｜新投資型壽險版</h1>
+<div class="ver">版本 115/12/14 19:01</div>
+<div class="card intro"><b>這一頁在比什麼？</b><br>原本的房貸組合，是把房貸拿出一部分放「月配基金」，用每月配息來繳房貸，剩下的錢買紅運優做身故保障。<br>這一頁把「月配基金」那一塊，換成 115/12/11 開賣的四張新「投資型壽險」：一樣有每月配息，但多了一層壽險保障，代價是一開始要扣保費費用、每月要扣一點保險成本。紅運優那一塊不動。</div>
+<div id="cards" class="cards"></div>
+<div class="card"><h2>輸入條件</h2><div class="grid">
+<label>選一張新商品<select id="prod"><option value="UOS" selected>真鑫富變額壽險 UOS（台幣）</option><option value="UOT">外幣計價真鑫富 UOT（美元等）</option><option value="UOV">外幣計價真吉富 UOV（美元等）</option><option value="UOU">真吉富變額壽險 UOUA/UOUB（台幣）</option></select></label>
+<label>身故給付方式<select id="type"><option value="A" selected>甲型：保額和帳戶價值取大的</option><option value="B">乙型：保額＋帳戶價值</option></select></label>
+<label>基本保額<select id="sa"><option value="min" selected>用最低保額（保險成本最省）</option><option value="max">用最高保額（15～64歲）</option></select></label>
+<label class="chk"><span><input id="en" type="checkbox"> 有申請電子服務通知（真吉富免收每月 100 元管理費）</span></label>
+<label>房貸總額（元）<input id="loan" type="number" value="5000000" step="100000"></label>
+<label>房貸利率（%）<input id="rate" type="number" value="2.2" step="0.05"></label>
+<label>房貸年期<select id="yrs"><option>20</option><option selected>30</option></select></label>
+<label>只繳息寬限期<select id="grace"><option value="0">無</option><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option><option value="5">5年</option></select></label>
+<label>放入新商品的比例（%）<input id="ratio" type="number" value="60" min="0" max="100" step="5"></label>
+<label>年化配息率（%）<input id="yield" type="number" value="8" step="0.5"></label>
+<label>性別<select id="g"><option value="2" selected>女</option><option value="1">男</option></select></label>
+<label>年齡<input id="age" type="number" value="50" min="15" max="80"></label>
+<label>匯率（台幣/美元）<input id="fx" type="number" value="31" step="0.1"></label>
+</div><div id="msg" class="err"></div><p class="note">預設值和原頁完全相同（房貸 500 萬、2.2%、30 年、60% 放配息、配息率 8%、女 50 歲、匯率 31），方便直接比較。</p></div>
+<div class="card"><h2>① 四張新商品一次比（依上面條件）</h2><div class="tw"><table><thead><tr><th>商品</th><th>一開始扣的費用</th><th>實際投資的錢</th><th>第1個月配息</th><th>第1年保險成本<br>（每月平均）</th><th>管理費<br>（每月）</th><th>配息 vs 房貸</th><th>第1年身故保障</th><th>第1年解約<br>拿回</th><th>配息和原頁比<br>（每月）</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<p class="note">「實際投資的錢」＝保費扣掉一開始的保費費用。和原頁一樣，假設基金淨值不變、配息全部領出。原頁的月配基金沒有算任何費用。</p></div>
+<div class="card"><h2>② 選定商品：每月現金流</h2><div id="cf"></div></div>
+<div class="card"><h2>③ 保障端：紅運優（和原頁相同，不動）</h2><div id="pf"></div></div>
+<div class="card"><h2>④ 逐年明細（選定商品）</h2><button id="tg" type="button">展開逐年明細 ▾</button>
+<div id="tw" class="tw" style="display:none"><table><thead><tr><th>年度<br>(年齡)</th><th>每月配息<br>（年平均）</th><th>當年保險成本</th><th>年底帳戶價值</th><th>年底解約拿回</th><th>新商品身故金</th><th>紅運優身故金</th><th>房貸餘額</th><th>兩者身故金<br>vs 房貸</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><h2>⑤ 用真實資料回測過去兩年（參考）</h2>
+<p>條件：真鑫富 UOS 甲型、台幣 500 萬、2024/12/13～2026/12/10，用各標的實際淨值、實際配息與匯率逐日回測；已扣保費費用 3%、每月保險成本、ETF 費用。基本保額用 40 歲 776 萬、60 歲 582 萬（說明書最低比例乘上扣費後金額）。</p>
+<div class="tw"><table><thead><tr><th>標的組合</th><th>年齡（男）</th><th>每月平均配息</th><th>換算一年配息÷保費</th><th>2年保險成本合計</th><th>2年後帳戶價值</th><th>2年總資產<br>（帳戶＋已領配息）</th><th>最大跌幅</th></tr></thead><tbody>
+<tr><td>80% 聯博美國成長 AP 月配＋20% 台灣50</td><td>40</td><td>40,521</td><td>9.7%</td><td>9,189</td><td>4,819,318</td><td>5,791,830（+15.84%）</td><td>-20.8%</td></tr>
+<tr><td>同上</td><td>60</td><td>40,483</td><td>9.7%</td><td>14,918</td><td>4,813,029</td><td>5,784,611（+15.69%）</td><td>-20.8%</td></tr>
+<tr><td>100% 安聯收益成長 AM 穩定月收</td><td>40</td><td>29,329</td><td>7.0%</td><td>9,864</td><td>4,562,473</td><td>5,266,381（+5.33%）</td><td>-12.2%</td></tr>
+<tr><td>同上</td><td>60</td><td>29,300</td><td>7.0%</td><td>18,251</td><td>4,554,133</td><td>5,257,334（+5.15%）</td><td>-12.2%</td></tr>
+<tr><td>100% MLE24</td><td>40</td><td>39,361</td><td>9.4%</td><td>8,729</td><td>5,122,932</td><td>6,067,604（+21.35%）</td><td>-26.9%</td></tr>
+<tr><td>同上</td><td>60</td><td>39,321</td><td>9.4%</td><td>13,885</td><td>5,116,485</td><td>6,060,195（+21.20%）</td><td>-26.9%</td></tr>
+</tbody></table></div>
+<p class="note">看得出來：500 萬兩年的保險成本只有約 0.9～1.8 萬元，真正影響結果的是選哪些標的。過去績效不代表未來；「換算一年配息÷保費」＝每月平均配息×12÷500 萬。</p></div>
+<div class="card"><h2>⑥ 哪一張適合誰</h2><ul class="fit">
+<li><b>真鑫富 UOS（台幣）</b>：一般客戶、房貸是台幣、不想碰匯率。保費越多費用越低：200 萬以下 5%、200～500 萬 4%、500～1,000 萬 3%、1,000 萬以上 2%。第1年解約扣 2%、第2年 1%。</li>
+<li><b>外幣真鑫富 UOT</b>：本來就有美元（或澳幣、歐元、日圓）存款、想留外幣資產或外幣傳承的客戶。費用級距和 UOS 一樣（以外幣金額分級）。要能接受匯率上下。</li>
+<li><b>真吉富 UOUA/UOUB（台幣，保戶專案）</b>：符合保戶專案的客戶最划算，一開始只扣 1.5%，第1年解約只扣 1%、第2年起不扣；記得勾電子通知，免收每月 100 元管理費。</li>
+<li><b>外幣真吉富 UOV（保戶專案）</b>：符合保戶專案、又想放外幣的客戶。</li>
+<li><b>甲型或乙型</b>：要替房貸補保障，選甲型就夠（帳戶跌了，身故時至少拿基本保額）。乙型保障更高但每月保險成本也更高；71～80 歲投保乙型一律要體檢。</li>
+<li><b>年紀</b>：保險成本隨年紀變貴（女 50 歲每萬元每月 1.19 元、70 歲 8.1 元、80 歲 23.99 元），年紀越大越要算清楚。紅運優 10 年期只收 0～55 歲，56 歲以上這頁會只算新商品。</li></ul></div>
+<div class="card"><h2>⑦ 風險一定要講</h2><ul class="fit">
+<li>配息來源有時包含本金，非保證；配息率 8% 只是假設，不是保證。</li>
+<li>這是投資型商品，帳戶價值會跟著市場上下，<b>最大損失為全部本金</b>。</li>
+<li>帳戶價值跌下去時，每月配息會變少；甲型的保險成本反而會變多（因為保額和帳戶價值的差距變大）。帳戶價值扣到 0 時，保單會停止效力。</li>
+<li>外幣保單（UOT、UOV）多一層匯率風險；房貸是台幣，換回台幣時有時會拿得比較少。</li>
+<li>前兩年（真吉富是第1年）解約要扣解約費用。</li>
+<li>真吉富（UOU、UOV）目前手上只有課程草案資料，沒有正式說明書；保戶專案資格也還沒看到正式規定。</li></ul></div>
+<p class="foot">資料來源：真鑫富 UOS 保險商品說明書（115/12/11 起適用）、UOS/UOT 公版 DM、新商品課程簡報（單元一、二，含草案規格與保險成本試算草案）；回測用公開淨值與配息資料。保險成本費率採課程「保險成本試算 草案」表，正式費率以保單條款為準。紅運優紅利依中分紅試算，非保證。配息來源有時包含本金，非保證；最大損失為全部本金。僅供參考，以正式建議書為準。</p>
+<script src="pfnc_engine_np.js"></script><script src="new-products.js"></script></body></html>
